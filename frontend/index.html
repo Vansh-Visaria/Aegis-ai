@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aegis | GenAI Cyber Defence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i data-lucide="shield-alert" class="brand-icon"></i>
+                <h2>Aegis<span class="highlight">.ai</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i data-lucide="layout-dashboard"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="predict">
+                    <i data-lucide="radar"></i> Attack Prediction
+                </a>
+                <a href="#" class="nav-item" data-target="remediate">
+                    <i data-lucide="wand-2"></i> GenAI Remediation
+                </a>
+                <a href="#" class="nav-item" data-target="simulate">
+                    <i data-lucide="swords"></i> Red Team Sim
+                </a>
+            </nav>
+            <div class="system-status" id="system-status-indicator">
+                <div class="status-indicator warning"></div>
+                <span id="system-status-text">Checking System...</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-title">
+                    <h1 id="page-header">Global Threat Dashboard</h1>
+                    <p class="subtitle" id="page-subtitle">Real-time infrastructure analysis & AI-driven insights</p>
+                </div>
+                <div class="user-profile">
+                    <button class="action-btn" id="settings-btn" title="Settings"><i
+                            data-lucide="settings"></i></button>
+                    <button class="action-btn" title="Notifications"><i data-lucide="bell"></i></button>
+                    <div class="avatar">CY</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card ai-glow">
+                            <div class="stat-header">
+                                <i data-lucide="crosshair"></i>
+                                <span>Active Threats Detected</span>
+                            </div>
+                            <h3 id="stat-threats">0</h3>
+                            <div class="trend negative"><i data-lucide="trending-up"></i> Scanned Real-Time</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <i data-lucide="shield-alert"></i>
+                                <span>Vulnerabilities Identified</span>
+                            </div>
+                            <h3 id="stat-vulns">0</h3>
+                            <div class="trend warning"><i data-lucide="minus"></i> Awaiting Infrastructure Scan</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <i data-lucide="shield-check"></i>
+                                <span>GenAI Incidents Processed</span>
+                            </div>
+                            <h3 id="stat-incidents">0</h3>
+                            <div class="trend positive"><i data-lucide="trending-down"></i> Global Metric</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <i data-lucide="brain-circuit"></i>
+                                <span>AI Confidence Score</span>
+                            </div>
+                            <h3 id="stat-confidence">0%</h3>
+                            <div class="trend neutral"><i data-lucide="activity"></i> Continually Tuning</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="panel chart-panel">
+                            <h3>Threat Distribution</h3>
+                            <canvas id="threatChart"></canvas>
+                        </div>
+                        <div class="panel logs-panel">
+                            <h3><i data-lucide="activity"></i> Recent Activity Log</h3>
+                            <ul class="action-log" id="dashboard-action-log">
+                                <li>
+                                    <span class="time">System</span>
+                                    <span class="action">Aegis Engine Initialized. Awaiting infrastructure scan.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="predict" class="view-section">
+                    <div class="panel border-cyan">
+                        <div class="panel-header">
+                            <h3><i data-lucide="radar" class="text-magenta"></i> Infrastructure Scanner & Prediction
+                            </h3>
+                        </div>
+                        <div class="simulation-controls">
+                            <div class="form-group">
+                                <label>Target IP / Hostname</label>
+                                <input type="text" id="target-ip" class="premium-input" value="127.0.0.1">
+                            </div>
+                            <button id="run-prediction-btn" class="primary-btn"><i data-lucide="scan"></i> Run Scan &
+                                GenAI Analyze</button>
+                        </div>
+
+                        <div class="loader-container" id="prediction-loader">
+                            <div class="spinner"></div>
+                            <p id="prediction-status-text">Scanning infrastructure for open ports and banners...</p>
+                        </div>
+
+                        <div id="scan-results" class="results-container hidden mt-2">
+                            <h4 class="mb-1 text-cyan">Reconnaissance Findings</h4>
+                            <ul id="ports-list" class="action-log border-bottom pb-2"></ul>
+                        </div>
+
+                        <div id="prediction-results" class="results-container hidden mt-2">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Remediate View -->
+                <section id="remediate" class="view-section">
+                    <div class="panel border-cyan">
+                        <div class="panel-header">
+                            <h3><i data-lucide="wand-2" class="text-cyan"></i> GenAI Remediation Playbooks</h3>
+                        </div>
+                        <div class="form-group">
+                            <label>Select AI-Predicted Vulnerability Target</label>
+                            <select id="incident-select" class="premium-input">
+                                <option value="" disabled selected>Run an Infrastructure Scan first to generate
+                                    vulnerabilities...</option>
+                            </select>
+                            <small class="text-muted mt-1 block">Targets are strictly locked to what was discovered
+                                during Reconnaissance.</small>
+                        </div>
+                        <div class="action-row mt-2">
+                            <button id="generate-playbook-btn" class="primary-btn">Generate Playbook & RCA</button>
+                            <button id="export-playbook-btn" class="secondary-btn hidden"><i data-lucide="download"></i>
+                                Export PDF</button>
+                        </div>
+
+                        <div class="loader-container" id="playbook-loader">
+                            <div class="spinner"></div>
+                            <p>GenAI is drafting response procedures and root cause analysis...</p>
+                        </div>
+                        <div id="playbook-results" class="markdown-container hidden">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Simulate View -->
+                <section id="simulate" class="view-section">
+                    <div class="panel border-magenta">
+                        <div class="panel-header">
+                            <h3><i data-lucide="swords" class="text-magenta"></i> Red Team Adversary Simulation</h3>
+                        </div>
+                        <p class="description-text">Unleash the AI to safely emulate adversary tactics, techniques, and
+                            procedures (TTPs) across your simulated infrastructure.</p>
+
+                        <div class="simulation-controls">
+                            <div class="form-group">
+                                <label>Simulation Target Scope</label>
+                                <input type="text" id="sim-target" class="premium-input" value="127.0.0.1" readonly>
+                                <small class="text-muted mt-1 block">Simulation vector relies on ports discovered in the
+                                    last Infrastructure Scan.</small>
+                            </div>
+                            <div class="action-row mt-2">
+                                <button id="run-simulation-btn" class="warning-btn"><i data-lucide="flame"></i> Launch
+                                    Simulation</button>
+                                <button id="export-sim-btn" class="secondary-btn hidden"><i data-lucide="download"></i>
+                                    Export PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="loader-container" id="simulation-loader">
+                            <div class="spinner spinner-warning"></div>
+                            <p>AI Red Team is currently running reconnaissance and exploiting simulated
+                                vulnerabilities...</p>
+                        </div>
+
+                        <div id="simulation-results" class="terminal-container hidden">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal glass-panel">
+            <div class="modal-header">
+                <h2><i data-lucide="settings" class="text-cyan"></i> Platform Settings</h2>
+                <button id="close-settings-btn" class="action-btn"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-content">
+                <div class="form-group">
+                    <label>Backend API URL</label>
+                    <input type="text" id="api-url-input" class="premium-input" value="http://127.0.0.1:8001/api">
+                </div>
+                <button id="save-settings-btn" class="primary-btn w-100 mt-2">Save Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Markdown Parser Light -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
